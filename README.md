@@ -78,3 +78,15 @@ xiaoyaliu/alist
 修改/.github/workflows/docker.yaml文件
 添加 schedule即可定时执行(此处cron使用UTC时区)
 ![](doc/定时执行.png)
+
+
+### 更新日志
+
+#### 2026-11-28
+
+- 密码改走 `--password-stdin` 登录，不再出现在命令行和进程列表里
+- 拉取失败自动重试 3 次；单个镜像失败不再中断整个任务，结束时在 Step Summary 汇总成功/失败清单
+- 镜像名解析兼容 Windows 换行符（`\r`）
+- `maximize-build-space` 固定用 v10 版本，不再跟 master
+- 新增 Secrets 预检查：4 个值没配齐时直接报错
+- 新增并发控制（同时只跑一个转存任务）和 6 小时超时
